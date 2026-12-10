@@ -114,10 +114,10 @@ useEffect(() => {
                 </div>
               ) : (
                 <a
-                  href="mailto:hello@darshboard.com"
+                  href="mailto:hello@itsdarshanpatel.com"
                   className="d_mail_box d_header_action_button"
-                  aria-label="Email hello@darshboard.com"
-                  data-tooltip="hello@darshboard.com"
+                  aria-label="Email hello@itsdarshanpatel.com"
+                  data-tooltip="hello@itsdarshanpatel.com"
                 >
                   <ImageComponent imageId={54} />
                 </a>
@@ -127,7 +127,7 @@ useEffect(() => {
 
              <a
               className="d_mail_box d_header_action_button"
-              href="/wp-content/uploads/2026/09/Darshan-Patel-CV.pdf"
+              href="/wp-content/uploads/2026/12/Darshan-Patel-Resume.pdf"
               download="Darshan-Patel-CV.pdf"
               aria-label="Download Darshan Patel CV as a PDF"
               data-tooltip="Download CV"
