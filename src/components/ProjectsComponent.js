@@ -1,3 +1,5 @@
+import { WORDPRESS_URL } from '../config/site';
+
 const ProjectsComponent = ({ projectsData }) => {
     if (!projectsData) return null;
 
@@ -34,7 +36,7 @@ const ProjectsComponent = ({ projectsData }) => {
                 </div>
                 {projects_button && (
                     <div className="projects_button_wrapper">
-                        <a href="darshboard.com" className="view_all_btn d_mail_box">
+                        <a href={WORDPRESS_URL} className="view_all_btn d_mail_box">
                             <span>{projects_button}</span>
                             {projects_button_icon && (
                                 <span className="d_inline_flex"

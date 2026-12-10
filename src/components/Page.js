@@ -101,8 +101,6 @@ const Page = ({ pageData }) => {
           {/* Count total delay time based on number of cards */}
           {(() => {
             const serviceCardsCount = Array.isArray(acf.service_cards) ? acf.service_cards.length : 0;
-            const cardDelayTotal = serviceCardsCount * delayStep;
-
             return (
               <>
                 <AnimatedBox index={0} className="flex_column services_card_main p_0" disableDefaultClass={true}>

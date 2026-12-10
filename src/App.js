@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import axios from 'axios';
 import { Helmet } from 'react-helmet';
 
@@ -7,6 +7,7 @@ import Header from './components/Header';
 import Chatbot from './components/Chatbot';
 import Page from './components/Page';
 import { ThemeProvider } from './theme/ThemeContext';
+import { WORDPRESS_URL, wordpressUrl } from './config/site';
 import './App.css';
 
 const AppSkeleton = () => (
@@ -61,6 +62,12 @@ function App() {
   });
   const [loading, setLoading] = useState(true);
 
+  // CRA uses `homepage` only for asset URLs. React Router also needs to know
+  // that this app is mounted inside the WordPress plugin's build directory.
+  const routerBasename = process.env.PUBLIC_URL && process.env.PUBLIC_URL !== '/'
+    ? process.env.PUBLIC_URL.replace(/\/$/, '')
+    : undefined;
+
   const JWT_TOKEN = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2RhcnNoYm9hcmQuY29tIiwiaWF0IjoxNzQ3NDIyMjc2LCJuYmYiOjE3NDc0MjIyNzYsImV4cCI6NDkwMTAyMjI3NiwiZGF0YSI6eyJ1c2VyIjp7ImlkIjoiMSJ9fX0.qAcZwVdMHPdw0byip-Kh8Ss6d8mzkncG_P82cnfI8JQ';
 
   useEffect(() => {
@@ -72,17 +79,28 @@ function App() {
           }
         };
 
-        const [siteRes, pagesRes] = await Promise.all([
-          axios.get('https://darshboard.com/wp-json/custom/v1/site-info', config),
-          axios.get('https://darshboard.com/wp-json/wp/v2/pages?per_page=100', config)
+        const [siteResult, pagesResult] = await Promise.allSettled([
+          axios.get(wordpressUrl('/wp-json/custom/v1/site-info'), config),
+          axios.get(wordpressUrl('/wp-json/wp/v2/pages?per_page=100'), config)
         ]);
 
         setSiteData({
-          logo: siteRes.data.logo || '',
-          favicon: siteRes.data.favicon || '',
-          main_menu: Array.isArray(siteRes.data.main_menu) ? siteRes.data.main_menu : [],
-          pages: Array.isArray(pagesRes.data) ? pagesRes.data : []
+          logo: siteResult.status === 'fulfilled' ? siteResult.value.data.logo || '' : '',
+          favicon: siteResult.status === 'fulfilled' ? siteResult.value.data.favicon || '' : '',
+          main_menu: siteResult.status === 'fulfilled' && Array.isArray(siteResult.value.data.main_menu)
+            ? siteResult.value.data.main_menu
+            : [],
+          pages: pagesResult.status === 'fulfilled' && Array.isArray(pagesResult.value.data)
+            ? pagesResult.value.data
+            : []
         });
+
+        if (siteResult.status === 'rejected') {
+          console.error('Site information request failed:', siteResult.reason);
+        }
+        if (pagesResult.status === 'rejected') {
+          console.error('Pages request failed:', pagesResult.reason);
+        }
       } catch (err) {
         console.error('App init error:', err);
       } finally {
@@ -97,7 +115,7 @@ function App() {
 
   return (
     <ThemeProvider>
-      <Router>
+      <Router basename={routerBasename}>
         <Helmet>
           <script type="application/ld+json">
             {JSON.stringify({
@@ -105,22 +123,22 @@ function App() {
               '@graph': [
                 {
                   '@type': 'WebSite',
-                  '@id': 'https://darshboard.com/#website',
-                  url: 'https://darshboard.com/',
+                  '@id': `${WORDPRESS_URL}/#website`,
+                  url: `${WORDPRESS_URL}/`,
                   name: 'Darshboard',
                   description: 'Darshan Patel - Frontend Developer with 4+ years of experience building responsive React.js & WordPress websites.',
                   publisher: {
-                    '@id': 'https://darshboard.com/#organization'
+                    '@id': `${WORDPRESS_URL}/#organization`
                   }
                 },
                 {
                   '@type': 'Organization',
-                  '@id': 'https://darshboard.com/#organization',
+                  '@id': `${WORDPRESS_URL}/#organization`,
                   name: 'Darshboard',
-                  url: 'https://darshboard.com/',
+                  url: `${WORDPRESS_URL}/`,
                   logo: {
                     '@type': 'ImageObject',
-                    url: 'https://darshboard.com/wp-content/uploads/2025/06/darshboard_logo.svg'
+                    url: wordpressUrl('/wp-content/uploads/2025/06/darshboard_logo.svg')
                   },
                   sameAs: [
                     'https://www.linkedin.com/in/pateldarshan8311',
@@ -134,16 +152,16 @@ function App() {
                 },
                 {
                   '@type': 'Person',
-                  '@id': 'https://darshboard.com/#person',
+                  '@id': `${WORDPRESS_URL}/#person`,
                   name: 'Darshan Patel',
-                  url: 'https://darshboard.com/',
+                  url: `${WORDPRESS_URL}/`,
                   image: {
                     '@type': 'ImageObject',
-                    url: 'https://darshboard.com/wp-content/uploads/2025/06/darshboard_logo.svg'
+                    url: wordpressUrl('/wp-content/uploads/2025/06/darshboard_logo.svg')
                   },
                   jobTitle: 'Frontend Developer',
                   worksFor: {
-                    '@id': 'https://darshboard.com/#organization'
+                    '@id': `${WORDPRESS_URL}/#organization`
                   },
                   sameAs: [
                     'https://www.linkedin.com/in/pateldarshan8311',
@@ -187,6 +205,8 @@ function App() {
                     element={<Page pageData={page} />}
                   />
                 ))}
+
+              {aboutPage && <Route path="*" element={<Navigate to="/" replace />} />}
             </Routes>
           )}
         </main>

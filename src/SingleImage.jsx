@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { wordpressUrl } from './config/site';
 
 const SingleImage = ({ id }) => {
   const [image, setImage] = useState(null);
 
   useEffect(() => {
-    fetch(`https://darshboard.com/wp-json/wp/v2/media/${id}`)
+    fetch(wordpressUrl(`/wp-json/wp/v2/media/${id}`))
       .then((response) => response.json())
       .then((data) => {
         setImage(data);

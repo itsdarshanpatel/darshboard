@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { wordpressUrl } from '../config/site';
 
 const ImageComponent = ({ imageId }) => {
   const [imageData, setImageData] = useState({ src: "", alt: "" });
@@ -7,7 +8,7 @@ const ImageComponent = ({ imageId }) => {
   useEffect(() => {
     if (!imageId) return;
 
-    fetch(`https://darshboard.com/wp-json/wp/v2/media/${imageId}`)
+    fetch(wordpressUrl(`/wp-json/wp/v2/media/${imageId}`))
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch image");
         return res.json();

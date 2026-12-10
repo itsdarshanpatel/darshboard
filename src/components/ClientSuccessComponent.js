@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Splide from "@splidejs/splide";
 import "@splidejs/splide/dist/css/splide.min.css";
+import { WORDPRESS_URL } from '../config/site';
 
 const ClientSuccessComponent = ({ clientData }) => {
   const splideRef = useRef(null);
@@ -158,7 +159,7 @@ const ClientSuccessComponent = ({ clientData }) => {
                           />
                         )}
                         {story?.client_name && <strong className="story_client_name">{story.client_name}</strong>}
-                        <a href="https://darshboard.com" className="read-link ml_auto">
+                        <a href={WORDPRESS_URL} className="read-link ml_auto">
                           Read Full Story
                         </a>
                       </div>

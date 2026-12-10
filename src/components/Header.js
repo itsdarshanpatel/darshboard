@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import ImageComponent from './ImageComponent';
 import ThemeSwitcher from './ThemeSwitcher';
 import '../css/Common.css';
 import '../css/Header.css';
@@ -119,7 +118,10 @@ useEffect(() => {
                   aria-label="Email hello@itsdarshanpatel.com"
                   data-tooltip="hello@itsdarshanpatel.com"
                 >
-                  <ImageComponent imageId={54} />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
                 </a>
               )}
             </div>

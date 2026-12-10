@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { loadRecaptcha } from "../utils/loadRecaptcha";
+import { wordpressUrl } from '../config/site';
 
 
 const ContactForm = () => {
@@ -32,7 +33,7 @@ const ContactForm = () => {
       // ✅ Get reCAPTCHA token
       const token = await window.grecaptcha.execute('6LeCInMrAAAAAHglmr3VEUVNd_jL00YaU7WvYi7x', { action: 'submit' });
 
-      const response = await fetch('https://darshboard.com/wp-json/custom-form/v1/submit', {
+      const response = await fetch(wordpressUrl('/wp-json/custom-form/v1/submit'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, recaptchaToken: token }),

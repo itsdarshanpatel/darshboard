@@ -1,4 +1,6 @@
-const WORDPRESS_ENDPOINT = 'https://darshboard.com/wp-json/darshboard-chat/v1/message';
+import { wordpressUrl } from '../config/site';
+
+const WORDPRESS_ENDPOINT = wordpressUrl('/wp-json/darshboard-chat/v1/message');
 const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const DEFAULT_ENDPOINT = isLocalDevelopment ? WORDPRESS_ENDPOINT : '/wp-json/darshboard-chat/v1/message';
 

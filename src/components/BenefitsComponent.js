@@ -1,11 +1,11 @@
 // src/components/BenefitsComponent.js
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 
 const BenefitsComponent = ({ data }) => {
     const controls = useAnimation();
-    const items = data?.acf?.benefit_items || [];
+    const items = useMemo(() => data?.acf?.benefit_items || [], [data]);
 
     const [isMobile, setIsMobile] = useState(false); // ✅ added
 

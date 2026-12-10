@@ -1,4 +1,5 @@
 import React from 'react';
+import { wordpressUrl } from '../config/site';
 
 const ProfileBox = ({ acfData }) => {
   return (
@@ -8,7 +9,7 @@ const ProfileBox = ({ acfData }) => {
           {acfData.profile_image?.url && (
             <img
               className='w_100'
-              src={acfData.profile_image.url.startsWith('http') ? acfData.profile_image.url : `https://darshboard.com${acfData.profile_image.url}`}
+              src={acfData.profile_image.url.startsWith('http') ? acfData.profile_image.url : wordpressUrl(acfData.profile_image.url)}
               alt={acfData.profile_image.alt || 'Profile'}
             />
           )}

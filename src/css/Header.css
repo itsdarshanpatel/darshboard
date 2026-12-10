@@ -32,6 +32,7 @@
 }
 
 .d_mail_box img,
+.d_mail_box svg,
 .d_main_menu li img {
     width: 1.302vw;
     height: 1.302vw;
@@ -527,6 +528,7 @@
     }
 
     .d_mail_box img,
+    .d_mail_box svg,
     .d_main_menu li img {
         width: 20px;
         height: 20px;
