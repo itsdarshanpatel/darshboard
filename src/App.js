@@ -125,8 +125,8 @@ function App() {
                   '@type': 'WebSite',
                   '@id': `${WORDPRESS_URL}/#website`,
                   url: `${WORDPRESS_URL}/`,
-                  name: 'Darshboard',
-                  description: 'Darshan Patel - Frontend Developer with 4+ years of experience building responsive React.js & WordPress websites.',
+                  name: 'itsdarshanpatel',
+                  description: 'Darshan Patel - WordPress Developer | React, Shopify & PHP.',
                   publisher: {
                     '@id': `${WORDPRESS_URL}/#organization`
                   }
@@ -134,19 +134,19 @@ function App() {
                 {
                   '@type': 'Organization',
                   '@id': `${WORDPRESS_URL}/#organization`,
-                  name: 'Darshboard',
+                  name: 'itsdarshanpatel',
                   url: `${WORDPRESS_URL}/`,
                   logo: {
                     '@type': 'ImageObject',
                     url: wordpressUrl('/wp-content/uploads/2025/06/darshboard_logo.svg')
                   },
                   sameAs: [
-                    'https://www.linkedin.com/in/pateldarshan8311',
-                    'https://github.com/pateldarshan8311',
+                    'https://www.linkedin.com/in/itsdarshanpatel',
+                    'https://github.com/itsdarshanpatel',
                     'https://www.youtube.com/@darshboard',
-                    'https://www.behance.net/pateldarshan8311',
-                    'https://dribbble.com/pateldarshan8311',
-                    'https://stackoverflow.com/users/7642929/pateldarshan8311',
+                    'https://www.behance.net/itsdarshanpatel',
+                    'https://dribbble.com/itsdarshanpatel',
+                    'https://stackoverflow.com/users/7642929/itsdarshanpatel',
                     'https://www.quora.com/profile/Darshan-Patel-2422'
                   ]
                 },
@@ -164,12 +164,12 @@ function App() {
                     '@id': `${WORDPRESS_URL}/#organization`
                   },
                   sameAs: [
-                    'https://www.linkedin.com/in/pateldarshan8311',
-                    'https://github.com/pateldarshan8311',
+                    'https://www.linkedin.com/in/itsdarshanpatel',
+                    'https://github.com/itsdarshanpatel',
                     'https://www.youtube.com/@darshboard',
                     'https://www.behance.net/pateldarshan8311',
-                    'https://dribbble.com/pateldarshan8311',
-                    'https://stackoverflow.com/users/7642929/pateldarshan8311',
+                   'https://dribbble.com/itsdarshanpatel',
+                    'https://stackoverflow.com/users/7642929/itsdarshanpatel',
                     'https://www.quora.com/profile/Darshan-Patel-2422'
                   ]
                 }
